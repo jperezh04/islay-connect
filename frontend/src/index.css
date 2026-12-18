@@ -144,6 +144,36 @@
   animation: segmentGrow 700ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
+@keyframes drawerIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-wave-slow,
   .animate-wave-fast,
@@ -153,7 +183,9 @@
   .animate-ship-glide,
   .animate-lighthouse,
   .animate-surface-enter,
-  .animate-segment-grow {
+  .animate-segment-grow,
+  .animate-drawer-in,
+  .animate-pop-in {
     animation: none !important;
   }
 }
