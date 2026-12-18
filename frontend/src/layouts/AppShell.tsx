@@ -90,7 +90,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   return (
     <div className="min-h-dvh bg-surface text-on-surface flex flex-col lg:flex-row">
       {/* Sidebar Desktop / Drawer Mobile */}
-      <aside className="w-full lg:w-[252px] lg:shrink-0 bg-surface-card border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between">
+      <aside className="w-full lg:w-[252px] lg:shrink-0 lg:sticky lg:top-0 lg:h-dvh lg:self-start lg:overflow-y-auto bg-surface-card border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between z-30">
         <div>
           <div className="px-4 h-16 border-b border-outline flex items-center justify-between">
             <Link to="/" className="focus:outline-none">
