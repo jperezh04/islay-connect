@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Solicitudes de Contacto y Cotización · Islay Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B2545',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#143661',
+        'primary-container': '#EBF0F7',
+        'on-primary-container': '#0B2545',
+        'secondary': '#0F5C58',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#0A4643',
+        'secondary-container': '#E6F4F3',
+        'on-secondary-container': '#0F5C58',
+        'terracotta': '#C85A32',
+        'terracotta-container': '#FDF1EC',
+        'on-terracotta-container': '#8C3618',
+        'accent': '#06B6D4',
+        'on-accent': '#001F26',
+        'accent-container': '#D8F6FF',
+        'on-accent-container': '#004E5C',
+        'surface': '#FAF8F4',
+        'on-surface': '#0B2545',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B2545',
+        'surface-subtle': '#F3EFE8',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E5E0D8',
+        'outline-strong': '#D1C9BC',
+        'success': '#0F5C58',
+        'on-success': '#FFFFFF',
+        'warning': '#AD5E05',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar izquierda compacta (240px) — Panel Empresarial -->
+    <aside class="w-full lg:w-[240px] lg:shrink-0 bg-surface-card border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between">
+      <div>
+        <div class="px-gutter-md py-3 border-b border-outline flex items-center justify-between gap-gutter-sm">
+          <a href="../corio-conecta-landing/CorioConectaLanding.html" class="inline-flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="#0B2545" stroke-width="1.5"></rect>
+              <circle cx="7.5" cy="8.5" r="2" fill="#0B2545"></circle>
+              <circle cx="14" cy="7" r="2" fill="#0F5C58"></circle>
+              <circle cx="20.5" cy="8.5" r="2" fill="#C85A32"></circle>
+              <path d="M8.8 10L12.5 16.5M14 9V16.5M19.2 10L15.5 16.5" stroke="#0B2545" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M6 17.5H22M9 17.5V21M19 17.5V21" stroke="#0B2545" stroke-width="1.75" stroke-linecap="round"></path>
+              <path d="M6 21.5H22" stroke="#06B6D4" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-display text-title-md text-on-surface tracking-tight leading-none" data-design-text-token="title-md">Islay Connect</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">17°01&#39;S 72°00&#39;W</span>
+            </div>
+          </a>
+          <button id="mobile-nav-toggle" type="button" aria-label="Alternar navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" aria-label="Panel Empresarial" class="hidden lg:flex flex-col gap-gutter-xs p-gutter-md">
+          <a href="../publicar-demanda/PublicarDemanda.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+            <span data-design-text-token="label-lg">Resumen</span>
+          </a>
+          <a href="../matching-resultados/MatchingResultados.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+            <span data-design-text-token="label-lg">Mis Solicitudes</span>
+          </a>
+          <a href="../panel-proveedor/PanelProveedor.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span data-design-text-token="label-lg">Proveedores</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-primary-container text-on-primary-container border-l-2 border-primary font-label text-label-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span data-design-text-token="label-lg">Solicitudes de Contacto</span>
+          </a>
+          <a href="../observatorio-territorial/ObservatorioTerritorial.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+            <span data-design-text-token="label-lg">Observatorio Territorial</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Selector rápido de Modo Demo -->
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-md border-t border-outline">
+        <div class="bg-surface border border-outline rounded-md p-3 flex flex-col gap-gutter-xs">
+          <span class="bg-warning-container text-on-warning-container px-2 py-0.5 rounded font-label text-label-sm self-start" data-design-text-token="label-sm">Datos demostrativos</span>
+          <a href="../ingreso-registro/IngresoRegistro.html" class="flex items-center justify-between gap-gutter-xs bg-surface-card border border-outline hover:border-outline-strong rounded px-2.5 py-1.5 mt-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Modo Demo: Empresa</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Columna principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 1. Header -->
+      <header class="bg-surface-card border-b border-outline px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Solicitudes de Contacto y Cotización
+          </h1>
+          <span class="inline-flex items-center gap-gutter-xs bg-surface border border-outline text-on-surface-variant px-2.5 py-1 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Flujo interno MVP · Sin pasarela de pagos
+          </span>
+        </div>
+
+        <!-- Tabs de filtro -->
+        <div role="tablist" aria-label="Filtrar solicitudes" class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="inbox-tab px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Todas (5)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="colab" class="inbox-tab px-3 py-1.5 rounded-md bg-surface border border-outline text-on-surface-variant hover:border-outline-strong font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Colaborativas (3)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="indiv" class="inbox-tab px-3 py-1.5 rounded-md bg-surface border border-outline text-on-surface-variant hover:border-outline-strong font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Individuales (2)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="pend" class="inbox-tab px-3 py-1.5 rounded-md bg-surface border border-outline text-on-surface-variant hover:border-outline-strong font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Pendientes</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contenido principal: Layout maestro-detalle -->
+      <main class="flex-1 p-page-margin max-w-6xl w-full mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] gap-gutter-lg items-start">
+
+          <!-- 2. Lista izquierda de solicitudes -->
+          <section aria-label="Lista de solicitudes" class="bg-surface-card border border-outline rounded-xl overflow-hidden flex flex-col divide-y divide-outline">
+
+            <!-- Item 1: Seleccionada (borde izquierdo Terracota #C85A32) -->
+            <button type="button" data-item-kind="colab" class="inbox-item text-left p-gutter-md bg-terracotta-container/40 border-l border-terracotta flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change" style="border-left-width: 3px;">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-terracotta-container" data-design-text-token="mono-sm">
+                  CONSORCIO #01 · Alimentación 300 raciones/día · Mollendo
+                </span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                Constructora Costera del Sur → 3 proveedores
+              </span>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs pt-1">
+                <span class="inline-flex items-center bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                  En negociación
+                </span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                  2/3 cuotas confirmadas
+                </span>
+              </div>
+            </button>
+
+            <!-- Item 2 -->
+            <button type="button" data-item-kind="indiv" class="inbox-item text-left p-gutter-md bg-surface-card hover:bg-surface flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+                INDIVIDUAL · Transporte de personal (25 pax) · Matarani
+              </span>
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                Operadora Logística Islay
+              </span>
+              <div class="flex items-center justify-between gap-gutter-xs pt-1">
+                <span class="inline-flex items-center bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                  Aceptada
+                </span>
+              </div>
+            </button>
+
+            <!-- Item 3 -->
+            <button type="button" data-item-kind="pend" class="inbox-item text-left p-gutter-md bg-surface-card hover:bg-surface flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+                INDIVIDUAL · Hospedaje técnico · Mollendo
+              </span>
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                Servicios Industriales del Sur
+              </span>
+              <div class="flex items-center justify-between gap-gutter-xs pt-1">
+                <span class="inline-flex items-center bg-warning-container text-on-warning-container px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                  Pendiente
+                </span>
+              </div>
+            </button>
+
+          </section>
+
+          <!-- 3. Panel derecho (Detalle del Consorcio #01) -->
+          <section aria-label="Detalle de solicitud seleccionada" class="flex flex-col gap-gutter-md">
+
+            <!-- Cabecera del Consorcio #01 -->
+            <article class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-on-terracotta-container" data-design-text-token="mono-sm">CONSORCIO #01</span>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                    Constructora Costera del Sur S.A.C.
+                  </h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-on-surface bg-surface border border-outline px-2.5 py-1 rounded tabular-nums" data-design-text-token="mono-sm">300 raciones/día</span>
+                  <span class="font-mono text-mono-sm text-on-surface bg-surface border border-outline px-2.5 py-1 rounded tabular-nums" data-design-text-token="mono-sm">S/ 4,500/día</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+                <span class="inline-flex items-center bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                  Plazo 15 días · Ley N.° 31362 · Adelanto 20%
+                </span>
+                <span class="inline-flex items-center bg-surface-subtle text-on-surface-variant px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                  Sin historial operativo aún
+                </span>
+              </div>
+            </article>
+
+            <!-- Tarjeta Confirmación individual por integrante -->
+            <article class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="border-b border-outline pb-gutter-sm">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                  Confirmación individual por integrante (no vinculante hasta aceptar)
+                </h3>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Integrante 1 -->
+                <div class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Restaurante Puerto Bravo</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Mollendo · 120 raciones · S/ 14.50</span>
+                  </div>
+                  <span class="inline-flex items-center bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                    Cuota aceptada
+                  </span>
+                </div>
+
+                <!-- Integrante 2 -->
+                <div class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Catering Sabores de Islay</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Mollendo · 100 raciones · S/ 14.80</span>
+                  </div>
+                  <span class="inline-flex items-center bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                    Cuota aceptada
+                  </span>
+                </div>
+
+                <!-- Integrante 3: Pendiente con acciones -->
+                <div class="bg-surface border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Comedor Marino Mollendo</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Matarani · 80 raciones · S/ 15.00</span>
+                    </div>
+                    <span id="marino-status-pill" class="inline-flex items-center bg-warning-container text-on-warning-container px-2.5 py-1 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                      Pendiente
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+                    <button id="btn-accept-marino" type="button" class="inline-flex items-center justify-center bg-secondary text-on-secondary hover:bg-secondary-hover px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-sm">Aceptar</span>
+                    </button>
+                    <button id="btn-reject-marino" type="button" class="inline-flex items-center justify-center bg-surface-card border border-outline hover:border-outline-strong text-error px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-sm">Rechazar</span>
+                    </button>
+                    <a href="../agrupaciones-recomendadas/AgrupacionesRecomendadas.html" class="inline-flex items-center justify-center bg-accent-container text-on-accent-container hover:bg-surface-subtle px-3 py-1.5 rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-sm">Ver reemplazo (Alt. #2)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Hilo limpio de notas internas de cotización + selector de estado + Enviar respuesta -->
+            <article class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                  Notas internas de cotización
+                </h3>
+                <div class="flex items-center gap-gutter-xs">
+                  <label for="status-select" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Estado:</label>
+                  <select id="status-select" class="rounded-md border border-outline bg-surface px-2.5 py-1 font-label text-label-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>En evaluación</option>
+                    <option selected>En negociación</option>
+                    <option>Cerrada</option>
+                  </select>
+                </div>
+              </header>
+
+              <!-- Hilo de notas -->
+              <div id="notes-thread" class="flex flex-col gap-gutter-sm">
+                <div class="bg-surface border border-outline rounded-lg p-3 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Constructora Costera del Sur S.A.C.</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">17 Dic 2026 · 09:40</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    Solicitamos confirmar entrega simultánea en punto de obra Mollendo desde las 06:30 h con envases térmicos.
+                  </p>
+                </div>
+
+                <div class="bg-surface border border-outline rounded-lg p-3 flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Restaurante Puerto Bravo</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">17 Dic 2026 · 14:15</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    Confirmamos cuota de 120 raciones/día a S/ 14.50 con despacho propio en Mollendo.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Respuesta -->
+              <div class="flex flex-col gap-gutter-sm pt-1">
+                <textarea id="reply-input" rows="2" placeholder="Escribe una nota interna de coordinación o respuesta comercial..." class="w-full rounded-md border border-outline bg-surface px-3 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                <div class="flex items-center justify-end">
+                  <button id="send-reply-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary hover:bg-primary-hover px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+                    <span data-design-text-token="label-lg">Enviar respuesta</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Nota punteada al pie -->
+            <article class="bg-surface-card border border-dashed border-terracotta rounded-xl px-gutter-lg py-gutter-md flex items-start gap-gutter-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-on-terracotta-container shrink-0 mt-0.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <p class="font-body text-body-sm text-on-terracotta-container text-pretty" data-design-text-token="body-sm">
+                Trabajo futuro: Generación de acuerdo estándar de consorcio y enlace a Factoring de Factura Negociable (Ley N.° 29623).
+              </p>
+            </article>
+
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('mobile-nav-toggle');
+      var sidebarNav = document.getElementById('sidebar-nav');
+      if (navToggle && sidebarNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = sidebarNav.classList.contains('hidden');
+          sidebarNav.classList.toggle('hidden', !isHidden);
+          sidebarNav.classList.toggle('flex', isHidden);
+          navToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      // Tabs de filtro
+      var tabs = document.querySelectorAll('.inbox-tab');
+      var items = document.querySelectorAll('.inbox-item');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'inbox-tab px-3 py-1.5 rounded-md bg-surface border border-outline text-on-surface-variant hover:border-outline-strong font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'inbox-tab px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change';
+
+          items.forEach(function (item) {
+            var kind = item.getAttribute('data-item-kind');
+            item.hidden = !(filter === 'all' || kind === filter);
+          });
+        });
+      });
+
+      // Botones Aceptar / Rechazar Comedor Marino Mollendo
+      var statusPill = document.getElementById('marino-status-pill');
+      var btnAccept = document.getElementById('btn-accept-marino');
+      var btnReject = document.getElementById('btn-reject-marino');
+      if (statusPill && btnAccept && btnReject) {
+        btnAccept.addEventListener('click', function () {
+          statusPill.className = 'inline-flex items-center bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label text-label-sm';
+          statusPill.textContent = 'Cuota aceptada';
+        });
+        btnReject.addEventListener('click', function () {
+          statusPill.className = 'inline-flex items-center bg-error text-on-error px-2.5 py-1 rounded-full font-label text-label-sm';
+          statusPill.textContent = 'Rechazada';
+        });
+      }
+
+      // Enviar respuesta en hilo de notas
+      var sendBtn = document.getElementById('send-reply-btn');
+      var replyInput = document.getElementById('reply-input');
+      var thread = document.getElementById('notes-thread');
+      if (sendBtn && replyInput && thread) {
+        sendBtn.addEventListener('click', function () {
+          var text = replyInput.value.trim();
+          if (!text) return;
+          var note = document.createElement('div');
+          note.className = 'bg-surface border border-outline rounded-lg p-3 flex flex-col gap-gutter-xs';
+          note.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-gutter-xs"><span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nota interna (Demo)</span><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ahora</span></div><p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm"></p>';
+          note.querySelector('p').textContent = text;
+          thread.appendChild(note);
+          replyInput.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

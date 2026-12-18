@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreso, Registro por Rol y Modo Demo — Islay Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B2545',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#143661',
+        'primary-container': '#EBF0F7',
+        'on-primary-container': '#0B2545',
+        'secondary': '#0F5C58',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#0A4643',
+        'secondary-container': '#E6F4F3',
+        'on-secondary-container': '#0F5C58',
+        'terracotta': '#C85A32',
+        'terracotta-container': '#FDF1EC',
+        'on-terracotta-container': '#8C3618',
+        'accent': '#06B6D4',
+        'on-accent': '#001F26',
+        'accent-container': '#D8F6FF',
+        'on-accent-container': '#004E5C',
+        'surface': '#FAF8F4',
+        'on-surface': '#0B2545',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B2545',
+        'surface-subtle': '#F3EFE8',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E5E0D8',
+        'outline-strong': '#D1C9BC',
+        'success': '#0F5C58',
+        'on-success': '#FFFFFF',
+        'warning': '#AD5E05',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MITAD IZQUIERDA (Azul Pacífico #0B2545 con líneas topográficas al 6% y línea vertical acento Terracota #C85A32) -->
+    <section class="relative overflow-hidden bg-primary text-on-primary border-b-4 lg:border-b-0 lg:border-r-4 border-terracotta p-gutter-xl lg:p-section flex flex-col justify-between gap-gutter-xl">
+      <!-- Líneas topográficas costeras de Mollendo al 6% -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.06]" viewBox="0 0 640 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <path d="M-40 120C120 100 220 190 360 170C500 150 560 90 680 120" stroke="#FFFFFF" stroke-width="1.5"></path>
+        <path d="M-40 210C130 185 250 280 390 250C530 220 590 160 680 195" stroke="#FFFFFF" stroke-width="1.5"></path>
+        <path d="M-40 310C140 280 270 370 420 340C560 310 610 250 680 285" stroke="#06B6D4" stroke-width="1.5"></path>
+        <path d="M-40 420C160 390 290 470 440 440C580 410 620 350 680 385" stroke="#FFFFFF" stroke-width="1.5"></path>
+        <path d="M-40 540C170 510 310 580 460 550C600 520 630 470 680 500" stroke="#C85A32" stroke-width="1.5"></path>
+        <path d="M-40 660C180 630 330 690 480 660C610 635 640 590 680 615" stroke="#FFFFFF" stroke-width="1.5"></path>
+      </svg>
+
+      <!-- Logo blanco + etiqueta mono -->
+      <header class="relative flex flex-col gap-gutter-sm">
+        <a href="../corio-conecta-landing/CorioConectaLanding.html" class="inline-flex items-center gap-gutter-sm text-on-primary self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+            <circle cx="7.5" cy="8.5" r="2" fill="#FFFFFF"></circle>
+            <circle cx="14" cy="7" r="2" fill="#06B6D4"></circle>
+            <circle cx="20.5" cy="8.5" r="2" fill="#C85A32"></circle>
+            <path d="M8.8 10L12.5 16.5M14 9V16.5M19.2 10L15.5 16.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M6 17.5H22M9 17.5V21M19 17.5V21" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"></path>
+            <path d="M6 21.5H22" stroke="#06B6D4" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-display text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">Islay Connect</span>
+        </a>
+        <span class="font-mono text-mono-sm text-primary-container" data-design-text-token="mono-sm">
+          MOLLENDO · MATARANI · MEJÍA · PUNTA DE BOMBÓN
+        </span>
+      </header>
+
+      <!-- Titular y 3 viñetas con iconos Lucide en Turquesa/Terracota -->
+      <div class="relative flex flex-col gap-gutter-xl my-auto">
+        <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">
+          Conectamos capacidades locales con grandes oportunidades.
+        </h1>
+
+        <ul class="flex flex-col gap-gutter-md">
+          <li class="flex items-start gap-gutter-sm">
+            <svg class="text-terracotta shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            <span class="font-body text-body-md text-primary-container" data-design-text-token="body-md">Siempre gratis para proveedores locales de Islay</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <svg class="text-accent shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="6" height="6" rx="1"></rect><rect x="16" y="6" width="6" height="6" rx="1"></rect><rect x="9" y="14" width="6" height="6" rx="1"></rect><path d="M5 12v2a2 2 0 0 0 2 2h2"></path><path d="M19 12v2a2 2 0 0 1-2 2h-2"></path></svg>
+            <span class="font-body text-body-md text-primary-container" data-design-text-token="body-md">Matching colaborativo con filtros duros verificables</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <svg class="text-terracotta shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+            <span class="font-body text-body-md text-primary-container" data-design-text-token="body-md">Construido hoy para Islay, proyectado hacia el futuro Megapuerto de Corío</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Nota discreta al pie -->
+      <footer class="relative border-t border-outline-strong/20 pt-gutter-md">
+        <p class="font-mono text-mono-sm text-primary-container" data-design-text-token="mono-sm">
+          Fase MVP · Datos demostrativos etiquetados · Sin validación SUNAT en vivo aún
+        </p>
+      </footer>
+    </section>
+
+    <!-- MITAD DERECHA (Fondo #FAF8F4 con tarjeta blanca limpia #FFFFFF) -->
+    <main class="bg-surface p-gutter-lg sm:p-gutter-xl flex items-center justify-center">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+
+        <article class="bg-surface-card border border-outline rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Tabs Iniciar sesión | Crear cuenta -->
+          <div role="tablist" aria-label="Modo de acceso" class="grid grid-cols-2 bg-surface-subtle p-1 rounded-md border border-outline">
+            <button type="button" role="tab" aria-selected="true" data-auth-tab="login" class="auth-tab bg-surface-card text-on-surface border border-outline py-2 rounded font-label text-label-lg" data-design-text-token="label-lg">
+              Iniciar sesión
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-auth-tab="register" class="auth-tab text-on-surface-variant hover:text-on-surface py-2 rounded font-label text-label-lg" data-design-text-token="label-lg">
+              Crear cuenta
+            </button>
+          </div>
+
+          <!-- Selector visual de 2 roles -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Selecciona tu perfil</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" data-role="provider" aria-pressed="true" class="role-card text-left border-2 border-primary bg-primary-container rounded-lg p-3 flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Soy Proveedor Local</span>
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Siempre gratis</span>
+              </button>
+              <button type="button" data-role="enterprise" aria-pressed="false" class="role-card text-left border border-outline bg-surface hover:border-outline-strong rounded-lg p-3 flex flex-col gap-1 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Soy Empresa Contratante</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Demanda territorial</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <div id="register-name-field" hidden class="flex flex-col gap-gutter-xs">
+              <label for="business-name" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Razón social o nombre comercial</label>
+              <input id="business-name" type="text" placeholder="Ej. Restaurante Puerto Bravo" class="w-full rounded-md border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="email" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Correo electrónico</label>
+              <input id="email" type="email" placeholder="contacto@empresa-islay.pe" class="w-full rounded-md border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="password" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Contraseña</label>
+              <input id="password" type="password" placeholder="••••••••" class="w-full rounded-md border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <button id="auth-submit" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Ingresar a Islay Connect</span>
+            </button>
+          </form>
+
+          <!-- Separador -->
+          <div class="relative flex items-center justify-center">
+            <div class="w-full border-t border-outline"></div>
+            <span class="bg-surface-card px-3 font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">acceso instantáneo para demostración</span>
+          </div>
+
+          <!-- Caja destacada Modo Demo (< 3 minutos) -->
+          <section aria-label="Modo Demo instantáneo" class="bg-surface border border-terracotta rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Modo Demo (&lt; 3 minutos)</span>
+              <span class="bg-warning-container text-on-warning-container px-2 py-0.5 rounded font-label text-label-sm" data-design-text-token="label-sm">Datos demostrativos</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="../panel-proveedor/PanelProveedor.html" class="w-full inline-flex items-center justify-between gap-gutter-sm bg-surface-card text-on-surface border border-outline hover:border-outline-strong hover:bg-surface-subtle px-3 py-2 rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Explorar como Proveedor · Restaurante Puerto Bravo (Mollendo)</span>
+                <svg class="shrink-0 text-on-surface-variant" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+
+              <a href="../matching-resultados/MatchingResultados.html" class="w-full inline-flex items-center justify-between gap-gutter-sm bg-surface-card text-on-surface border border-outline hover:border-outline-strong hover:bg-surface-subtle px-3 py-2 rounded font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Explorar como Empresa · Constructora Costera del Sur S.A.C.</span>
+                <svg class="shrink-0 text-on-surface-variant" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+
+              <a href="../matching-resultados/MatchingResultados.html" class="w-full inline-flex items-center justify-between gap-gutter-sm bg-accent text-on-accent hover:opacity-90 px-3 py-2.5 rounded font-label text-label-sm transition-opacity duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Cargar escenario demo directo: 300 raciones diarias</span>
+                <svg class="shrink-0" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+              </a>
+            </div>
+          </section>
+        </article>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var authTabs = document.querySelectorAll('.auth-tab');
+      var regField = document.getElementById('register-name-field');
+      var submitBtn = document.getElementById('auth-submit');
+      authTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-auth-tab');
+          authTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-surface-card', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('border', active);
+            t.classList.toggle('border-outline', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          if (regField) regField.hidden = mode !== 'register';
+          if (submitBtn) {
+            submitBtn.querySelector('span').textContent = mode === 'register' ? 'Crear cuenta en Islay Connect' : 'Ingresar a Islay Connect';
+          }
+        });
+      });
+
+      var roleCards = document.querySelectorAll('.role-card');
+      roleCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          roleCards.forEach(function (c) {
+            var selected = c === card;
+            c.setAttribute('aria-pressed', String(selected));
+            c.classList.toggle('border-2', selected);
+            c.classList.toggle('border-primary', selected);
+            c.classList.toggle('bg-primary-container', selected);
+            c.classList.toggle('border', !selected);
+            c.classList.toggle('border-outline', !selected);
+            c.classList.toggle('bg-surface', !selected);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

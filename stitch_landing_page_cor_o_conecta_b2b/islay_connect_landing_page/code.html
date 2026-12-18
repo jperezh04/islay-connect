@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Islay Connect — Plataforma B2B Territorial · Mollendo e Islay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B2545',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#143661',
+        'primary-container': '#EBF0F7',
+        'on-primary-container': '#0B2545',
+        'secondary': '#0F5C58',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#0A4643',
+        'secondary-container': '#E6F4F3',
+        'on-secondary-container': '#0F5C58',
+        'terracotta': '#C85A32',
+        'terracotta-container': '#FDF1EC',
+        'on-terracotta-container': '#8C3618',
+        'accent': '#06B6D4',
+        'on-accent': '#001F26',
+        'accent-container': '#D8F6FF',
+        'on-accent-container': '#004E5C',
+        'surface': '#FAF8F4',
+        'on-surface': '#0B2545',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B2545',
+        'surface-subtle': '#F3EFE8',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E5E0D8',
+        'outline-strong': '#D1C9BC',
+        'success': '#0F5C58',
+        'on-success': '#FFFFFF',
+        'warning': '#AD5E05',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Navbar limpia (borde inferior #E5E0D8) -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-page-margin h-16 flex items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+        <!-- Logo Islay Connect + isotipo 3 nodos hacia muelle + micro-etiqueta mono -->
+        <a href="#" class="inline-flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm shrink-0">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="#0B2545" stroke-width="1.5"></rect>
+            <circle cx="7.5" cy="8.5" r="2" fill="#0B2545"></circle>
+            <circle cx="14" cy="7" r="2" fill="#0F5C58"></circle>
+            <circle cx="20.5" cy="8.5" r="2" fill="#C85A32"></circle>
+            <path d="M8.8 10L12.5 16.5M14 9V16.5M19.2 10L15.5 16.5" stroke="#0B2545" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M6 17.5H22M9 17.5V21M19 17.5V21" stroke="#0B2545" stroke-width="1.75" stroke-linecap="round"></path>
+            <path d="M6 21.5H22" stroke="#06B6D4" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-display tracking-tight text-title-md text-on-surface leading-none" data-design-text-token="title-md">Islay Connect</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline" data-design-text-token="mono-sm">MOLLENDO · ISLAY</span>
+          </div>
+        </a>
+
+        <!-- Links de navegación -->
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#como-funciona" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Cómo funciona</a>
+          <a href="#matching-colaborativo" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Matching Colaborativo</a>
+          <a href="../observatorio-territorial/ObservatorioTerritorial.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Observatorio</a>
+          <a href="#trabajo-futuro" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Trabajo Futuro</a>
+        </nav>
+
+        <!-- Botones Modo Demo e Ingresar -->
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <a href="../ingreso-registro/IngresoRegistro.html" data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-card text-on-surface border border-outline hover:border-outline-strong hover:bg-surface-subtle px-2.5 sm:px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Modo Demo</span>
+          </a>
+          <a href="../ingreso-registro/IngresoRegistro.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-3 sm:px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Ingresar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero asimétrico (2 columnas) con textura topográfica/náutica al 4% -->
+      <section class="relative overflow-hidden border-b border-outline bg-surface">
+        <!-- Textura sutil (4% opacidad): líneas topográficas/náuticas de la costa de Mollendo e Islay -->
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.04]" viewBox="0 0 1280 680" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <path d="M-40 140C180 120 320 210 540 190C760 170 920 80 1320 130" stroke="#0B2545" stroke-width="1.5"></path>
+          <path d="M-40 200C200 175 360 270 590 245C820 220 980 130 1320 185" stroke="#0B2545" stroke-width="1.5"></path>
+          <path d="M-40 265C230 235 410 330 650 300C890 270 1040 185 1320 245" stroke="#0F5C58" stroke-width="1.5"></path>
+          <path d="M-40 335C260 305 460 395 710 360C960 325 1100 245 1320 310" stroke="#0B2545" stroke-width="1.5"></path>
+          <path d="M-40 410C280 380 510 460 770 425C1030 390 1160 310 1320 380" stroke="#C85A32" stroke-width="1.5"></path>
+          <path d="M-40 490C300 460 560 530 830 495C1090 460 1200 390 1320 455" stroke="#0B2545" stroke-width="1.5"></path>
+          <circle cx="960" cy="240" r="140" stroke="#0B2545" stroke-width="1" stroke-dasharray="4 6"></circle>
+          <circle cx="960" cy="240" r="220" stroke="#0F5C58" stroke-width="1" stroke-dasharray="4 6"></circle>
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Izquierda: Pill Terracota + Titular + Subtítulo + CTAs -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+              <span data-component-id="badge-territorial" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm bg-terracotta-container border border-terracotta text-on-terracotta-container px-3 py-1 rounded-full font-mono text-mono-sm">
+                <span class="w-2 h-2 rounded-full bg-terracotta" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm">MOLLENDO, ISLAY · 17°01&#39;S 72°00&#39;W</span>
+              </span>
+
+              <div class="flex flex-col gap-gutter-md">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                  El desarrollo de Mollendo e Islay comienza conectando lo que tenemos con lo que necesitamos.
+                </h1>
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+                  Conectamos capacidades locales con grandes oportunidades empresariales mediante matching explicable y agrupaciones colaborativas, fortaleciendo hoy la economía de Islay rumbo al futuro desarrollo del Megapuerto de Corío.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-sm w-full sm:w-auto">
+                <a href="../ingreso-registro/IngresoRegistro.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Registrarme como Proveedor (Gratis)</span>
+                </a>
+                <a href="../ingreso-registro/IngresoRegistro.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary hover:bg-secondary-hover px-gutter-lg py-3 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Ingresar como Empresa</span>
+                </a>
+              </div>
+
+              <a href="../matching-resultados/MatchingResultados.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-terracotta-container hover:text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Probar escenario demo de 300 raciones</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </div>
+
+            <!-- Derecha: Tarjeta interactiva limpia sobre silueta cartográfica Mollendo–Matarani–Mejía -->
+            <div id="matching-colaborativo" class="lg:col-span-6 relative">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative overflow-hidden bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+                <!-- Silueta cartográfica minimalista Mollendo–Matarani–Mejía -->
+                <div class="bg-surface border border-outline rounded-lg px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C85A32" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Matarani — Mollendo — Mejía</span>
+                  </div>
+                  <span class="bg-warning-container text-on-warning-container px-2 py-0.5 rounded font-label text-label-sm" data-design-text-token="label-sm">Datos demostrativos</span>
+                </div>
+
+                <!-- Cabecera de demanda -->
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      300 raciones/día · Mollendo
+                    </h2>
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="inline-flex items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        Filtro duro: BPM
+                      </span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ref. S/ 4,500/día</span>
+                    </div>
+                  </div>
+                </header>
+
+                <!-- Ensamblaje de 3 proveedores locales -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <button type="button" class="demo-node text-left border border-outline hover:border-outline-strong rounded-md p-3 bg-surface flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0" aria-hidden="true"></span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Puerto Bravo</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mollendo · Información declarada</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">120 · 40%</span>
+                  </button>
+
+                  <button type="button" class="demo-node text-left border border-outline hover:border-outline-strong rounded-md p-3 bg-surface flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-2.5 h-2.5 rounded-sm bg-secondary shrink-0" aria-hidden="true"></span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sabores de Islay</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Matarani · Información declarada</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">100 · 33.3%</span>
+                  </button>
+
+                  <button type="button" class="demo-node text-left border border-outline hover:border-outline-strong rounded-md p-3 bg-surface flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-2.5 h-2.5 rounded-sm bg-accent shrink-0" aria-hidden="true"></span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Comedor Marino</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mollendo · Información declarada</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">80 · 26.7%</span>
+                  </button>
+                </div>
+
+                <!-- Barra segmentada -->
+                <div class="w-full h-3 bg-surface-subtle rounded-full overflow-hidden flex gap-0.5" role="img" aria-label="120 más 100 más 80 igual 300 raciones">
+                  <div class="h-full bg-primary" style="width: 40%;"></div>
+                  <div class="h-full bg-secondary" style="width: 33.33%;"></div>
+                  <div class="h-full bg-accent" style="width: 26.67%;"></div>
+                </div>
+
+                <!-- Nodo Turquesa resultado -->
+                <div class="bg-accent-container border border-accent rounded-lg px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs text-on-accent-container">
+                    <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">100% Cobertura · 0 Excedente</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-accent-container tabular-nums" data-design-text-token="mono-sm">Score grupal 95.9/100</span>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Comparativa limpia 2 columnas: Portales tradicionales 1 a 1 vs. Islay Connect -->
+      <section id="como-funciona" class="border-b border-outline bg-surface-card">
+        <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Por qué el matching colaborativo supera la licitación 1 a 1
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Un proveedor local competitivo en calidad no debería quedar fuera solo por volumen individual.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Columna 1: Portales tradicionales 1 a 1 -->
+            <article class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-on-surface-variant" data-design-text-token="headline-md">
+                  Portales tradicionales 1 a 1
+                </h3>
+                <span class="bg-surface-subtle border border-outline text-on-surface-variant px-2.5 py-0.5 rounded font-mono text-mono-sm" data-design-text-token="mono-sm">Exclusión por volumen</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Ante una demanda de 300 raciones diarias, un restaurante local con capacidad de 120 raciones queda descartado automáticamente, aunque cumpla sanidad y ubicación.
+              </p>
+              <div class="mt-auto bg-surface-card border border-outline rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">120 &lt; 300 raciones</span>
+                <span class="bg-error text-on-error px-2.5 py-0.5 rounded font-label text-label-sm" data-design-text-token="label-sm">Descartado</span>
+              </div>
+            </article>
+
+            <!-- Columna 2: Islay Connect · Matching Colaborativo -->
+            <article class="bg-surface-card border border-accent rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Islay Connect · Matching Colaborativo
+                </h3>
+                <span class="bg-accent-container text-on-accent-container px-2.5 py-0.5 rounded font-mono text-mono-sm" data-design-text-token="mono-sm">Articulación 100%</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Aplica primero el filtro duro de requisitos obligatorios, diagnostica brechas individuales y agrupa capacidades locales complementarias hasta cubrir el 100% exacto de la demanda.
+              </p>
+              <div class="mt-auto bg-accent-container border border-accent rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-accent-container tabular-nums" data-design-text-token="mono-sm">120 + 100 + 80 = 300</span>
+                <span class="bg-secondary text-on-secondary px-2.5 py-0.5 rounded font-label text-label-sm" data-design-text-token="label-sm">Consorcio válido</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Beneficios bilaterales -->
+      <section class="border-b border-outline bg-surface">
+        <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Beneficios bilaterales en la provincia de Islay
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Proveedores locales de Islay -->
+            <article class="bg-surface-card border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg h-full">
+              <header class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-terracotta-container text-on-terracotta-container flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"></path><path d="M12 3v6"></path></svg>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                    Proveedores locales de Islay
+                  </h3>
+                </div>
+                <span class="bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">Siempre gratis</span>
+              </header>
+
+              <ul class="flex flex-col gap-gutter-md flex-1">
+                <li class="flex items-start gap-gutter-sm">
+                  <svg class="text-terracotta shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Acceso colaborativo sin costo de registro</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Las mypes de Mollendo, Matarani, Mejía y Valle de Tambo acceden siempre gratis para sumar capacidad en consorcios.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <svg class="text-terracotta shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Transparencia alineada a Ley 31362</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Condiciones claras de pago y facturación en Soles (S/), con visibilidad directa de requisitos y brechas técnicas.</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Empresas contratantes -->
+            <article class="bg-surface-card border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg h-full">
+              <header class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path></svg>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                    Empresas contratantes
+                  </h3>
+                </div>
+              </header>
+
+              <ul class="flex flex-col gap-gutter-md flex-1">
+                <li class="flex items-start gap-gutter-sm">
+                  <svg class="text-secondary shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Consorcios locales calculados algorítmicamente</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cobertura al 100% sin excedentes, filtrando previamente por requisitos obligatorios como BPM o SCTR.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <svg class="text-secondary shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Score explicable y trazabilidad en Islay</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Desglose transparente de cada integrante y reportes de compra local en Soles (S/) sin compromisos contractuales automáticos.</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Sección destacada "Hoy en Mollendo → Trabajo Futuro (Horizonte Megapuerto de Corío)" -->
+      <section id="trabajo-futuro" class="bg-surface-card border-b border-outline">
+        <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-3xl">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Hoy en Mollendo → Trabajo Futuro (Horizonte Megapuerto de Corío)
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Hoja de ruta transparente: utilidad inmediata con la demanda actual de la provincia y evolución progresiva hacia infraestructura estratégica futura.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Fase 1 ACTIVA HOY -->
+            <article class="bg-surface border border-secondary rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Fase 1</span>
+                <span class="bg-secondary text-on-secondary px-2.5 py-0.5 rounded-full font-mono text-mono-sm" data-design-text-token="mono-sm">ACTIVA HOY</span>
+              </header>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                Articulación provincial inmediata
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Demanda real de Mollendo, Matarani, Mejía y Valle de Tambo + Matching Colaborativo + Diagnóstico de Brechas + Observatorio Territorial.
+              </p>
+            </article>
+
+            <!-- Fase 2 TRABAJO FUTURO (borde punteado Terracota #C85A32) -->
+            <article class="bg-surface border border-dashed border-terracotta rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Fase 2</span>
+                <span class="bg-terracotta-container text-on-terracotta-container px-2.5 py-0.5 rounded-full font-mono text-mono-sm" data-design-text-token="mono-sm">TRABAJO FUTURO</span>
+              </header>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                Validación y respaldo financiero
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Verificación SUNAT/REMYPE y Licencia Municipal, Consorcio-as-a-Service y alianza de Factoring bajo la Ley N.° 29623.
+              </p>
+            </article>
+
+            <!-- Fase 3 HORIZONTE ESTRATÉGICO (borde punteado) -->
+            <article class="bg-surface border border-dashed border-outline-strong rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Fase 3</span>
+                <span class="bg-surface-subtle border border-outline text-on-surface-variant px-2.5 py-0.5 rounded-full font-mono text-mono-sm" data-design-text-token="mono-sm">HORIZONTE ESTRATÉGICO</span>
+              </header>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                Corredores del sur peruano
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Escalamiento de capacidades locales ante el futuro Megapuerto de Corío (en proyección, no construido) y corredores logísticos del sur.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Footer en Azul Pacífico (#0B2545) con detalle sutil Terracota -->
+    <footer class="bg-primary text-on-primary border-t-4 border-terracotta">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="#FFFFFF" stroke-width="1.5"></rect>
+              <circle cx="7.5" cy="8.5" r="2" fill="#FFFFFF"></circle>
+              <circle cx="14" cy="7" r="2" fill="#06B6D4"></circle>
+              <circle cx="20.5" cy="8.5" r="2" fill="#C85A32"></circle>
+              <path d="M8.8 10L12.5 16.5M14 9V16.5M19.2 10L15.5 16.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M6 17.5H22" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-display text-title-md text-on-primary" data-design-text-token="title-md">Islay Connect</span>
+            <span class="font-mono text-mono-sm text-primary-container" data-design-text-token="mono-sm">17°01&#39;S 72°00&#39;W</span>
+          </div>
+          <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">
+            Conectamos capacidades locales con grandes oportunidades · MVP en validación territorial (datos demostrativos).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg text-body-sm text-primary-container">
+          <a href="#como-funciona" class="hover:text-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Cómo funciona</a>
+          <a href="../matching-resultados/MatchingResultados.html" class="hover:text-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Matching Colaborativo</a>
+          <a href="../observatorio-territorial/ObservatorioTerritorial.html" class="hover:text-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Observatorio</a>
+          <a href="#trabajo-futuro" class="hover:text-on-primary transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Trabajo Futuro</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

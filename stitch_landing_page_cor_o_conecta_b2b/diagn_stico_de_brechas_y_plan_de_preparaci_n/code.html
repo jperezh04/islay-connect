@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico de Brechas y Plan de Preparación — Islay Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B2545',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#143661',
+        'primary-container': '#EBF0F7',
+        'on-primary-container': '#0B2545',
+        'secondary': '#0F5C58',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#0A4643',
+        'secondary-container': '#E6F4F3',
+        'on-secondary-container': '#0F5C58',
+        'terracotta': '#C85A32',
+        'terracotta-container': '#FDF1EC',
+        'on-terracotta-container': '#8C3618',
+        'accent': '#06B6D4',
+        'on-accent': '#001F26',
+        'accent-container': '#D8F6FF',
+        'on-accent-container': '#004E5C',
+        'surface': '#FAF8F4',
+        'on-surface': '#0B2545',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B2545',
+        'surface-subtle': '#F3EFE8',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#E5E0D8',
+        'outline-strong': '#D1C9BC',
+        'success': '#0F5C58',
+        'on-success': '#FFFFFF',
+        'warning': '#AD5E05',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar izquierda (248px, blanca con borde #E5E0D8 y acento activo Terracota #C85A32) -->
+    <aside class="w-full lg:w-[248px] lg:shrink-0 bg-surface-card border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between">
+      <div>
+        <!-- Marca -->
+        <div class="px-gutter-md py-3 border-b border-outline flex items-center justify-between gap-gutter-sm">
+          <a href="../corio-conecta-landing/CorioConectaLanding.html" class="inline-flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="#0B2545" stroke-width="1.5"></rect>
+              <circle cx="7.5" cy="8.5" r="2" fill="#0B2545"></circle>
+              <circle cx="14" cy="7" r="2" fill="#0F5C58"></circle>
+              <circle cx="20.5" cy="8.5" r="2" fill="#C85A32"></circle>
+              <path d="M8.8 10L12.5 16.5M14 9V16.5M19.2 10L15.5 16.5" stroke="#0B2545" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M6 17.5H22M9 17.5V21M19 17.5V21" stroke="#0B2545" stroke-width="1.75" stroke-linecap="round"></path>
+              <path d="M6 21.5H22" stroke="#06B6D4" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-display text-title-md text-on-surface tracking-tight leading-none" data-design-text-token="title-md">Islay Connect</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MOLLENDO</span>
+            </div>
+          </a>
+          <button id="mobile-nav-toggle" type="button" aria-label="Alternar navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- Menú con acento activo Terracota #C85A32 -->
+        <nav id="sidebar-nav" aria-label="Panel del Proveedor Local" class="hidden lg:flex flex-col gap-gutter-xs p-gutter-md">
+          <a href="../panel-proveedor/PanelProveedor.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"></path><path d="M12 3v6"></path></svg>
+            <span data-design-text-token="label-lg">Mi Perfil Operativo</span>
+          </a>
+          <a href="../panel-proveedor/PanelProveedor.html#oportunidades-compatibles" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+            <span data-design-text-token="label-lg">Oportunidades Compatibles</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-terracotta-container text-on-terracotta-container border-l-2 border-terracotta font-label text-label-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
+            <span data-design-text-token="label-lg">Diagnóstico de Brechas</span>
+          </a>
+          <a href="../matching-resultados/MatchingResultados.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span data-design-text-token="label-lg">Solicitudes Recibidas</span>
+          </a>
+          <a href="../observatorio-territorial/ObservatorioTerritorial.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+            <span data-design-text-token="label-lg">Observatorio Territorial</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Selector inferior Modo Demo -->
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-md border-t border-outline">
+        <div class="bg-surface border border-outline rounded-md p-3 flex flex-col gap-gutter-xs">
+          <span class="bg-warning-container text-on-warning-container px-2 py-0.5 rounded font-label text-label-sm self-start" data-design-text-token="label-sm">Datos demostrativos</span>
+          <a href="../ingreso-registro/IngresoRegistro.html" class="flex items-center justify-between gap-gutter-xs bg-surface-card border border-outline hover:border-outline-strong rounded px-2.5 py-1.5 mt-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Modo Demo: Proveedor</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Columna principal -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 1. Header -->
+      <header class="bg-surface-card border-b border-outline px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Diagnóstico de Brechas
+          </h1>
+          <span class="inline-flex items-center bg-primary-container text-on-primary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+            Información declarada
+          </span>
+        </div>
+
+        <!-- Selector de solicitud evaluada -->
+        <div class="flex items-center gap-gutter-sm min-w-0 max-w-full">
+          <label for="solicitud-select" class="font-label text-label-sm text-on-surface-variant shrink-0 hidden sm:inline" data-design-text-token="label-sm">
+            Solicitud evaluada:
+          </label>
+          <select id="solicitud-select" class="w-full sm:w-auto max-w-full rounded-md border border-outline bg-surface px-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="raciones" selected>300 raciones diarias — Constructora Costera del Sur</option>
+            <option value="iso">Mantenimiento ISO 45001 — Caso bloqueado</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Contenido principal -->
+      <main class="flex-1 p-page-margin max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- 2. Fila de 3 contadores semánticos (JetBrains Mono) -->
+        <section aria-label="Resumen de cumplimiento">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+
+            <!-- 4 Cumplidos -->
+            <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start gap-gutter-sm h-full">
+              <div class="w-9 h-9 rounded-lg bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="count-cumplidos" class="font-mono text-title-md text-secondary tabular-nums" data-design-text-token="title-md">4 Cumplidos</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Requisitos alineados con el perfil declarado</span>
+              </div>
+            </div>
+
+            <!-- 1 No cumplido / Brecha -->
+            <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start gap-gutter-sm h-full">
+              <div class="w-9 h-9 rounded-lg bg-terracotta-container text-error flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="count-brechas" class="font-mono text-title-md text-error tabular-nums" data-design-text-token="title-md">1 No cumplido / Brecha</span>
+                <span id="sub-brechas" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Resolvible mediante articulación colaborativa</span>
+              </div>
+            </div>
+
+            <!-- 1 Información desconocida -->
+            <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start gap-gutter-sm h-full">
+              <div class="w-9 h-9 rounded-lg bg-surface-subtle text-on-surface-variant flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="count-desconocida" class="font-mono text-title-md text-on-surface-variant tabular-nums" data-design-text-token="title-md">1 Información desconocida</span>
+                <span class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Ausencia de dato no equivale a incumplimiento</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Contenido en 2 columnas: Tabla (65%) + Acciones Recomendadas (35%) -->
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] gap-gutter-lg items-start">
+
+          <!-- 3. Tabla limpia de evaluación requisito por requisito -->
+          <section aria-labelledby="eval-table-title" class="bg-surface-card border border-outline rounded-xl overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-outline flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="eval-table-title" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                  Evaluación requisito por requisito
+                </h2>
+                <p id="eval-subtitle" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Restaurante Puerto Bravo frente a Constructora Costera del Sur S.A.C. (300 raciones/día)
+                </p>
+              </div>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface border-b border-outline">
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Requisito / Criterio</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Estado</th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Detalle / Impacto</th>
+                  </tr>
+                </thead>
+                <tbody id="eval-tbody" class="divide-y divide-outline">
+                  <!-- Fila 1 -->
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Categoría Alimentación
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span class="inline-flex items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        Cumplido
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-secondary text-right tabular-nums" data-design-text-token="mono-sm">
+                      +25 pts
+                    </td>
+                  </tr>
+
+                  <!-- Fila 2 -->
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Distrito Mollendo
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span class="inline-flex items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        Cumplido
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-secondary text-right tabular-nums" data-design-text-token="mono-sm">
+                      +15 pts
+                    </td>
+                  </tr>
+
+                  <!-- Fila 3 -->
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Carnet de sanidad vigente
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span class="inline-flex items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        Cumplido
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">
+                      Obligatorio · Declarado
+                    </td>
+                  </tr>
+
+                  <!-- Fila 4 -->
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Certificación BPM vigente
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span class="inline-flex items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        Cumplido
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">
+                      Obligatorio · Declarado
+                    </td>
+                  </tr>
+
+                  <!-- Fila 5: Brecha -->
+                  <tr class="bg-terracotta-container/40">
+                    <td class="px-gutter-lg py-3.5 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Capacidad individual (120 vs. 300 raciones/día)
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span class="inline-flex items-center gap-gutter-xs bg-error text-on-error px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg>
+                        No cumplido / Brecha
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-error text-right tabular-nums" data-design-text-token="mono-sm">
+                      -180 raciones individuales
+                    </td>
+                  </tr>
+
+                  <!-- Fila 6: Información desconocida -->
+                  <tr>
+                    <td class="px-gutter-lg py-3.5 font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                      Póliza SCTR (opcional)
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <span class="inline-flex items-center gap-gutter-xs bg-surface-subtle text-on-surface-variant px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+                        Información desconocida
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">
+                      pendiente de registrar
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4. Columna derecha — "Acciones Recomendadas" -->
+          <aside aria-labelledby="recommended-actions-title" class="flex flex-col gap-gutter-md">
+            <h2 id="recommended-actions-title" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+              Acciones Recomendadas
+            </h2>
+
+            <!-- Tarjeta borde Turquesa -->
+            <article class="bg-surface-card border-2 border-accent rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-flex items-center gap-gutter-xs bg-accent-container text-on-accent-container px-2.5 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+                  Matching Colaborativo
+                </span>
+              </div>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                Explorar agrupación colaborativa
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Tu negocio atiende 120 raciones/día; en consorcio con 2 restaurantes de Islay cubren juntos las 300 raciones.
+              </p>
+              <a href="../agrupaciones-recomendadas/AgrupacionesRecomendadas.html" class="mt-1 inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary hover:bg-primary-hover px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Ver agrupación sugerida</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+            </article>
+
+            <!-- Tarjeta limpia: Registrar dato pendiente (SCTR) -->
+            <article class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                Registrar dato pendiente (SCTR)
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Completa tu póliza SCTR en tu perfil operativo para eliminar la incertidumbre en evaluaciones de obra.
+              </p>
+              <a href="../panel-proveedor/PanelProveedor.html" class="mt-1 inline-flex items-center justify-center gap-gutter-xs bg-surface border border-outline hover:border-outline-strong text-on-surface px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Actualizar mi perfil</span>
+              </a>
+            </article>
+
+            <!-- Tarjeta punteada Terracota ("Trabajo Futuro") -->
+            <article class="bg-surface-card border border-dashed border-terracotta rounded-xl p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-terracotta-container uppercase" data-design-text-token="mono-sm">
+                Trabajo Futuro
+              </span>
+              <p class="font-body text-body-sm text-on-terracotta-container text-pretty" data-design-text-token="body-sm">
+                Homologación reutilizable cofinanciada (Cámara de Comercio de Mollendo / ProInnóvate) para pasar de Declarado a Verificado.
+              </p>
+            </article>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('mobile-nav-toggle');
+      var sidebarNav = document.getElementById('sidebar-nav');
+      if (navToggle && sidebarNav) {
+        navToggle.addEventListener('click', function () {
+          var isHidden = sidebarNav.classList.contains('hidden');
+          sidebarNav.classList.toggle('hidden', !isHidden);
+          sidebarNav.classList.toggle('flex', isHidden);
+          navToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      // Selector de solicitud evaluada (escenario raciones vs ISO bloqueado)
+      var selectEl = document.getElementById('solicitud-select');
+      var countCumplidos = document.getElementById('count-cumplidos');
+      var countBrechas = document.getElementById('count-brechas');
+      var subBrechas = document.getElementById('sub-brechas');
+      var countDesconocida = document.getElementById('count-desconocida');
+      var evalSubtitle = document.getElementById('eval-subtitle');
+
+      if (selectEl && countCumplidos && countBrechas && countDesconocida && evalSubtitle) {
+        selectEl.addEventListener('change', function () {
+          if (selectEl.value === 'iso') {
+            countCumplidos.textContent = '1 Cumplido';
+            countBrechas.textContent = '2 No cumplidos / Brecha';
+            subBrechas.textContent = 'Bloqueado por requisito obligatorio ISO 45001';
+            countDesconocida.textContent = '1 Información desconocida';
+            evalSubtitle.textContent = 'Restaurante Puerto Bravo frente a Mantenimiento ISO 45001 — Caso bloqueado';
+          } else {
+            countCumplidos.textContent = '4 Cumplidos';
+            countBrechas.textContent = '1 No cumplido / Brecha';
+            subBrechas.textContent = 'Resolvible mediante articulación colaborativa';
+            countDesconocida.textContent = '1 Información desconocida';
+            evalSubtitle.textContent = 'Restaurante Puerto Bravo frente a Constructora Costera del Sur S.A.C. (300 raciones/día)';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
