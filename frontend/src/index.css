@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #faf8f4;
+    color: #0b2545;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Animaciones arquitectónicas GPU-composited para Mollendo, Castillo Forga y Horizonte Megapuerto de Corío */
+@keyframes waveDriftSlow {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-22px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes waveDriftFast {
+  0% {
+    transform: translateX(-14px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+  100% {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes blueprintDraw {
+  0% {
+    stroke-dashoffset: 420;
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes craneSway {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes shipGlide {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(10px) translateY(-2px);
+  }
+}
+
+@keyframes lighthouseBeam {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes segmentGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveDriftSlow 9s ease-in-out infinite;
+}
+
+.animate-wave-fast {
+  animation: waveDriftFast 6.5s ease-in-out infinite;
+}
+
+.animate-blueprint-draw {
+  stroke-dasharray: 420;
+  animation: blueprintDraw 2.2s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 2.2s linear infinite;
+}
+
+.animate-crane-sway {
+  animation: craneSway 7s ease-in-out infinite;
+}
+
+.animate-ship-glide {
+  animation: shipGlide 8s ease-in-out infinite;
+}
+
+.animate-lighthouse {
+  animation: lighthouseBeam 4s ease-in-out infinite;
+}
+
+.animate-surface-enter {
+  animation: surfaceEnter 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-segment-grow {
+  transform-origin: left center;
+  animation: segmentGrow 700ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-slow,
+  .animate-wave-fast,
+  .animate-blueprint-draw,
+  .animate-flow-dash,
+  .animate-crane-sway,
+  .animate-ship-glide,
+  .animate-lighthouse,
+  .animate-surface-enter,
+  .animate-segment-grow {
+    animation: none !important;
+  }
+}
